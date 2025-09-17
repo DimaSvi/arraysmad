@@ -1,0 +1,87 @@
+const length = 5;
+const min = -10;
+const max = 10;
+const randomNumbersArray = [];
+
+for (let i = 0; i < length; i++) {
+    const randomNumber = Math.floor(Math.random() * (max - min + 1)) + min;
+    randomNumbersArray.push(randomNumber);
+};
+
+const format = randomNumbersArray.map(
+    (n, i) => `[element_${i + 1}_value_${n}]`
+);
+
+console.log(format);
+
+// 1.
+
+console.log(`\n1. Count: ${randomNumbersArray.filter(n => n % 2 === 0).length}, Sum: ${randomNumbersArray.filter(n => n % 2 === 0).reduce((a, b) => a + b, 0)}\n`);
+
+// 2.
+
+const mean = randomNumbersArray.reduce((a, b) => a + b, 0) / randomNumbersArray.length;
+console.log(`2. Arithmetic mean: ${mean}, count greater: ${randomNumbersArray.filter(n => n > mean).length}\n`);
+
+// 3.
+
+const arr1 = [3, 21, -9, 0, -4];
+const arr2 = [4, -8, 9, 7, 6];
+
+console.log("3. First array:", arr1);
+console.log("   Second array:", arr2);
+console.log("Sum of identical indices:", arr1.map((n, i) => n + arr2[i]), '\n');
+
+// 4.
+
+const arr41 = [1, 3, 5], arr42 = [7, 9];
+console.log("4. Concatenation of two arrays:", [...arr41, ...arr42], '\n');
+
+
+// 5.
+
+let arr5 = [-3, 12, 5, 0, -8];
+console.log("5. Array:", arr5);
+
+const minIndex = arr5.indexOf(Math.min(...arr5));
+const maxIndex = arr5.indexOf(Math.max(...arr5));
+
+[arr5[minIndex], arr5[maxIndex]] = [arr5[maxIndex], arr5[minIndex]];
+
+console.log("Min and Max swapped:", arr5, '\n');
+
+
+// 6.
+
+const arr6 = [7, -4, -10, 1, -2];
+console.log("6. Array:", arr6);
+console.log("Positive array:", arr6.filter(n => n > 0));
+console.log("Negative array:", arr6.filter(n => n < 0), '\n');
+
+
+// 7.
+
+let arr7 = [-9, 2, 0, 5, -9, -4, 5];
+console.log("7. Array:", arr7);
+
+const min7 = Math.min(...arr7), max7 = Math.max(...arr7);
+arr7 = arr7.filter((n, i, a) =>
+    (n === min7 && a.indexOf(n) === i) || 
+    (n === max7 && a.indexOf(n) === i) || 
+    (n !== min7 && n !== max7)
+);
+
+console.log("Array with duplicates of min/max removed:", arr7, '\n');
+
+// 8.
+
+const arr81 = [6, 12, 20, 8, -7, -3], arr82 = [1, -8, -55, 5, -2, 2];
+console.log("8. First array:", arr81, "\n   Second array:", arr82);
+
+const mean81 = arr81.reduce((a,b)=>a+b,0)/arr81.length;
+const mean82 = arr82.reduce((a,b)=>a+b,0)/arr82.length;
+
+const [lower, upper] = [Math.min(mean81, mean82), Math.max(mean81, mean82)];
+console.log(`Rounded means: ${Math.round(lower)}, ${Math.round(upper)}.`);
+
+console.log("Array limited by means:", [...arr81,...arr82].filter(n => n >= lower && n <= upper), '\n');
